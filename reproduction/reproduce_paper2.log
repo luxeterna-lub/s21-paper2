@@ -1,0 +1,60 @@
+E1 normalized records (digest and totals only) 364045e359158c63a323919f192ae35c9301d7676284a077806f78da68f0978e
+17 73695 73185 73619 36
+31 863939 840318 863615 78
+43 3259787 3157326 3258805 114
+61 13391879 13011487 13389053 168
+sheet (3, 1, 58) hits 96 basis {0: (1, 60, 60, 60), 1: (0, 1, 0, 1), 2: (0, 0, 1, 41)}
+sheet (20, 24, 18) hits 64 basis {0: (1, 60, 60, 60)}
+sheet (50, 13, 60) hits 64 basis {0: (1, 60, 60, 60)}
+guarded CBA 3248 {1: 1513, 2: 1486, 3: 249}
+fixed (20, 24, 18) ['acbacbABC', 'ACBcabcabABC', 'CABCABBCAABC'] [((7, 2), 2872), ((10, 1), 44), ((11, 2), 1)]
+fixed (50, 13, 60) ['acbacbABC', 'ACBcabcabABC', 'CABCABBCAABC'] [((8, 2), 2923), ((10, 2), 43), ((10, 4), 1)]
+fixed (20, 24, 18) ['bacBCAABC', 'acbacbABC'] [((8, 7), 53), ((7, 2), 1)]
+fixed (20, 24, 18) ['ACBABCCBA', 'ACBABCABCCAB', 'ACBBACCABCAB'] [((8, 4), 2810), ((11, 4), 47), ((12, 1), 1)]
+fixed (50, 13, 60) ['ACBABCCBA', 'ACBACBACBBAC', 'CABCABBCAABC'] [((8, 4), 2810), ((11, 4), 45), ((10, 4), 1)]
+p 7 R 2
+B 2 {(3, 1, 2): (4, 1, 2, 1, 2, 4), (5, 5, 6): (2, 4, 1, 1, 2, 4)}
+all k B counts [4, 5, 2, 2, 2, 0, 2]
+Stage A [2, 2, 2]
+Stage B [2, 2, 2]
+cba two-word maximum 1 long unique hits 2
+bca two-word maximum 1 long unique hits 2
+p 13 R 8
+B 5 {(4, 7, 8): (2, 4, 1, 1, 2, 4), (4, 12, 10): (4, 1, 2, 2, 4, 1), (10, 3, 1): (2, 4, 1, 4, 1, 2), (10, 5, 6): (4, 1, 2, 1, 2, 4)}
+all k B counts [0, 11, 0, 2, 0, 4, 2, 2, 2, 0, 2, 2, 0]
+Stage A [8, 8, 8]
+Stage B [8, 8, 8]
+cba two-word maximum 1 long unique hits 8
+bca two-word maximum 1 long unique hits 8
+mixed family 10
+p 17 R 12
+all k B counts [0, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+Stage A [12, 12, 12]
+Stage B [12, 12, 12]
+cba two-word maximum 1 long unique hits 12
+bca two-word maximum 1 long unique hits 12
+mixed family 18
+p 31 R 26
+all k B counts [0, 29, 0, 0, 4, 0, 0, 2, 0, 0, 0, 0, 2, 0, 2, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 2, 0, 2, 0]
+Stage A [26, 26, 26]
+Stage B [26, 26, 26]
+cba two-word maximum 8 long unique hits 26
+bca two-word maximum 8 long unique hits 26
+mixed family 46
+p 43 R 38
+all k B counts [0, 41, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 2, 0, 0, 2, 0, 2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 2, 0, 0, 2, 0]
+Stage A [38, 38, 38]
+Stage B [38, 38, 38]
+cba two-word maximum 20 long unique hits 38
+bca two-word maximum 20 long unique hits 38
+mixed family 70
+p 61 R 56
+all k B counts [0, 59, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0, 0, 0, 2, 0, 0, 2, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+Stage A [56, 56, 56]
+Stage B [56, 56, 56]
+cba two-word maximum 38 long unique hits 56
+bca two-word maximum 38 long unique hits 56
+mixed family 106
+hidden (20, 24, 18) ABC (2, 2) [160301, 1656, 17, 1]
+hidden (50, 13, 60) cba (1, 2) [152776, 1612, 13, 1]
+PASS

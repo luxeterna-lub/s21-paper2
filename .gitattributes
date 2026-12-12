@@ -1,0 +1,3 @@
+# Preserve exact release bytes on every platform, including the audit transcript.
+* -text
+*.pdf binary

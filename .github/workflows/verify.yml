@@ -1,0 +1,49 @@
+name: Verify Paper II
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Elan
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz | tar -xz
+          ./elan-init -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build and audit all 164 public theorems
+        working-directory: lean-bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -Fx 'leanprover/lean4:v4.36.0' lean-toolchain
+          lean --version
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          lake build
+          lake env lean Audit.lean > "$RUNNER_TEMP/axioms.log"
+          python3 audit_axioms.py "$RUNNER_TEMP/axioms.log"
+          cmp logs/axioms.log "$RUNNER_TEMP/axioms.log"
+          echo "6a793c093ae897c17d354d6720adf58db7d705b895b33954fda037ddf636bc7c  logs/axioms.log" | sha256sum -c -
+      - name: Reproduce finite checks and the joint census
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 reproduction/reproduce_paper2.py | tee "$RUNNER_TEMP/python.log"
+          cmp reproduction/reproduce_paper2.log "$RUNNER_TEMP/python.log"
+          g++ -std=c++17 -O3 -Wall -Wextra -pedantic reproduction/joint_census.cpp -o "$RUNNER_TEMP/joint_census"
+          python3 reproduction/verify_e1.py --binary "$RUNNER_TEMP/joint_census"
+      - name: Verify the release manifest
+        run: sha256sum -c SHA256SUMS

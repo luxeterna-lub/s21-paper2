@@ -1,0 +1,24 @@
+# Local dependencies, build outputs and test runs
+.lake/
+build/
+__pycache__/
+*.py[cod]
+*.o
+*.exe
+/joint_census
+/reproduction/joint_census
+/reproduction/regenerated.json
+/lean-bundle/fresh.log
+*.aux
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+paper/*.log
+*.zip
+*.wasm
+.local/
+*_BlindReview.*
+*.ini
+.DS_Store
+Thumbs.db

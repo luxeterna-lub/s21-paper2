@@ -1,0 +1,5 @@
+© 2026 Kota Akima. All rights reserved.
+
+The manuscript, including the TeX source, Markdown edition and PDF in this
+directory, is excluded from the MIT license at the repository root.
+The author retains copyright in the manuscript.
