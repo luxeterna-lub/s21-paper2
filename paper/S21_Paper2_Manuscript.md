@@ -1,18 +1,20 @@
 # First-Collision Observability in a Finite-Field Three-Body System
 
 Kota Akima · FICTOSYNTH, Japan · <contact@fictosynth.com>  
-December 2026
+December 2026 · v1.0.1
 
 **MSC 2020** 37P25, 93B07, 68Q45  
 **Subjects** math.DS, cs.FL
 
 ## Abstract
 
-We study reset experiments on three labelled particles over a prime field. Each reply gives the first collision time and all colliding pairs, or records survival. At unit coupling, a single repeated inverse word separates each of two lines that remain indistinguishable under every forward query. The worst-case total word budget on either line grows linearly in the characteristic, even with adaptive resets. Three other lines yield at least $3(p-5)$ ambiguous states under complete bidirectional observation. We classify all states that collide on every signed opening, for every coupling, and prove that their opening masks separate them away from unit coupling. A joint state and coupling census attains the unit-coupling bound in four fields.
+We study reset experiments on three labelled particles over a prime field of order $p\ge7$. Each reply gives the first collision time and all colliding pairs, or records survival. At unit coupling we exhibit two families of states. Within each family, all states agree on every forward query, yet a single query repeating an inverse word distinguishes them all. The worst-case total word budget on either family grows linearly in $p$ even with adaptive resets. Three other families yield at least $3(p-5)$ ambiguous states at unit coupling, even with all forward and inverse words available. For each coupling we classify the states that collide on all six possible first steps. At any fixed coupling other than one, the colliding pairs at these steps distinguish all such states. A census with unknown coupling finds exactly $3(p-5)$ ambiguous states with true coupling one for $p=17,31,43,61$.
 
 ## 1. Reset experiments and exact fibres
 
-How much can a collision reveal if it ends the experiment? Sequential machine experiments [2, 3, 4] motivate distinguishing states by input strings. Linear observability [5] motivates stacking measurement rows. Here the rows available to an observer depend on the unknown state. A failed test reveals an equation, and every earlier successful test reveals an exclusion. The dynamics follow the earlier study of viability languages [1].
+How much can a collision reveal if it ends the experiment? Sequential machine experiments [2, 3, 4] motivate distinguishing states by input strings. Linear observability [5] motivates stacking measurement rows. Here the rows available to an observer depend on the unknown state. A failed test reveals an equation, and every earlier successful test reveals an exclusion. We use the dynamics of Paper I [1]. There the forward query tests whether a prefix admits infinite continuation. Here a finite query ends at the first collision or when its last word is complete.
+
+Varying $p$ changes the number of candidates while keeping the inputs and collision rule fixed. We can thus compare two costs of identification as the field grows. Section 2 shows how the number of resets can stay constant while the required word budget grows linearly in $p$.
 
 ### Dynamics
 
@@ -28,7 +30,7 @@ Legality means that all three gaps are nonzero. Scaling to $x=1$ gives the uniqu
 
 ### Inputs and outputs
 
-Write $A=12$, $B=23$, $C=31$. Words execute from left to right. Put $W=(ABC,ACB,BAC,BCA,CAB,CBA)$ and append their inverses in matching order to form $\Omega$. Lower case specifies inverse microsteps in execution order, so $cba=(ABC)^{-1}=C^{-1}B^{-1}A^{-1}$. One reset restores the same initial state and coefficient. One query $Q\in\Omega^L$ specifies $L$ words, hence $3L$ microsteps. Test all gaps after every microstep. Return $\mathcal{E}_k(z,Q)=(0,0)$ on survival. Otherwise stop at the first hit and return its global microstep index $t$ and the complete mask $\mu$. Pair bits $12,23,31$ have weights $1,2,4$. Two zero gaps force a third, so a hit has mask $1,2,4$ or $7$.
+Write $A=12$, $B=23$, $C=31$. Words execute from left to right. Put $W=(ABC,ACB,BAC,BCA,CAB,CBA)$ and append their inverses in matching order to form $\Omega$. Write $W^*$ and $\Omega^*$ for all finite lists over the respective alphabets, including the empty list. Lower case specifies inverse microsteps in execution order, so $cba=(ABC)^{-1}=C^{-1}B^{-1}A^{-1}$. One reset restores the same initial state and coefficient. One query $Q\in\Omega^L$ specifies $L$ words, hence $3L$ microsteps. Test all gaps after every microstep. Return $\mathcal{E}_k(z,Q)=(0,0)$ on survival. Otherwise stop at the first hit and return its global microstep index $t$ and the complete mask $\mu$. Pair bits $12,23,31$ have weights $1,2,4$. Two zero gaps force a third, so a hit has mask $1,2,4$ or $7$.
 
 ### Proposition 1 · Exact response fibres
 
@@ -44,7 +46,7 @@ Here membership refers to the bits of $\mu$. Survival requires every tested gap 
 
 **Proof**
 
-Each step commutes with scaling, which preserves the zero pattern. Up to the first failed test the guarded and unguarded states agree. The three intersections respectively enforce the first hit time, all reported contacts, and the absence of unreported contacts. A surviving prefix passes its successor to the suffix and adds its length in microsteps to a positive suffix time. A failed prefix discards the suffix. Finally, rank three leaves a one-dimensional kernel, whose legal points all have the same normalization.
+Each step commutes with scaling, which preserves the zero pattern. Up to the first failed test the guarded and unguarded states agree. The three intersections respectively enforce the first hit time, all reported contacts, and the absence of unreported contacts. If a prefix of $d$ words survives, the suffix starts at its endpoint. A hit at suffix time $t$ then has global time $3d+t$. A hit in the prefix ends the query immediately. Finally, rank three leaves a one-dimensional kernel, whose legal points all have the same normalization.
 
 ### A finite certificate
 
@@ -76,7 +78,7 @@ $$
  R=\mathbb{F}_p\setminus\{0,1,-1,2,1/2\}.
 $$
 
-The five exclusions are distinct, so $|R|=p-5$. A superscript circle restricts a line to $R$. This common restriction does not prescribe one failure mechanism at all omitted legal parameters. Define
+The five exclusions are distinct, so $|R|=p-5$. We call a point on a listed line regular when its parameter $y$ lies in $R$. A superscript circle denotes this restriction. The excluded legal parameters can fail different tests. Define
 
 $$
 \begin{aligned}
@@ -86,7 +88,9 @@ $$
 \end{aligned}
 $$
 
-Stage A observes the six inverse survival bits $P_1$ in the order $cba,bca,cab,acb,bac,abc$ together with $\mathcal{E}_1(\cdot,W^*)$. Here $P_1$ tests one finite word, with no extension requirement. Stage B observes $\mathcal{E}_1(\cdot,\Omega^*)$ and therefore refines Stage A.
+Stage A records all forward replies $\mathcal{E}_1(\cdot,W^*)$ and the six inverse survival bits $\mathbf{P}_1$ in the order $cba,bca,cab,acb,bac,abc$. A bit is $1$ if the inverse word completes and $0$ if a collision interrupts it. In Paper I, membership in $P_1(s)$ requires a predecessor with an infinite past. Here each bit tests just one word.
+
+Stage B records all replies $\mathcal{E}_1(\cdot,\Omega^*)$, including those to mixed queries, and hence refines Stage A. At either stage, states with the same record, or signature, form one class.
 
 ### Theorem 2 · Forward classes and bidirectional resolution
 
@@ -102,7 +106,7 @@ For every prime $p\ge7$ the following hold in the entire fixed-law chart.
 
 At the forward openings $A,B,C$ the time is always one. Substitution gives
 
-| Line | $A$ | $B$ | $C$ | $P_1$ | Forced equalities |
+| Line | $A$ | $B$ | $C$ | $\mathbf{P}_1$ | Forced equalities |
 |---|---|---|---|---|---|
 | $H_1^\circ$ | 2 | 4 | 1 | `100110` | $v=y,\ u+v=1$ |
 | $H_2^\circ$ | 4 | 1 | 2 | `011001` | $u=y-1,\ v=-y$ |
@@ -166,7 +170,7 @@ $$
 
 Reflection gives the second test. All nonexceptional parameters survive.
 
-For a fixed query each unguarded prefix gap on an affine line is affine. Mark its root if it is nonconstant. A constant gap, including an identically zero gap, is shared by all parameters. Outside the marked set every prefix has a common zero pattern and hence a common first reply. There are at most nine marks per word, counting even prefixes that may never be reached.
+For a fixed query each unguarded prefix gap on an affine line is affine. Mark its root if it is nonconstant. A constant gap, including an identically zero gap, is shared by all parameters. Outside the marked set every prefix has a common zero pattern and hence a common first reply. Each word tests three gaps at each of three microsteps. Each nonconstant gap has at most one root, so even counting unreached tests gives at most nine marks per word.
 
 Suppose a node has candidate set $S$ and remaining worst-case budget $L$. A leaf can identify at most one candidate. At a query of length $d$ at most $9d$ candidates are marked. If any unmarked candidates remain, their common branch has budget at most $L-d$. Induction on the decision tree gives
 
@@ -230,7 +234,7 @@ $$
  2k^2-4k+1=k^2-4k+2=0.
 $$
 
-Thus $4k=3$ and $7=0$, giving $k=6$ in $\mathbb F_7$ and $a_0=b_0$. In the other order $(1-a_0)c_0=1$ gives $f(b_0)=0$, making $b_0$ fixed. Both contradict distinctness. Thus membership in $T_k$ together with a fixed point is necessary and sufficient. Reflection gives $J_-$. The test $2(1-t)=k$ works also at $k=0$.
+Subtracting the first polynomial from twice the second gives $-4k+3=0$. Substitution of $k=3/4$ into the first yields $-7/8=0$, forcing characteristic seven. Then $k=6$ in $\mathbb F_7$ and $a_0=b_0$. In the other order $(1-a_0)c_0=1$ gives $f(b_0)=0$, making $b_0$ fixed. Both contradict distinctness. Thus membership in $T_k$ together with a fixed point is necessary and sufficient. Reflection gives $J_-$. The test $2(1-t)=k$ works also at $k=0$.
 
 At $k=1$ the cyclic thresholds $1,0,1/2$ are not roots of $f$, so only the centroid line remains. Its triples occur precisely at the three excluded legal values. Away from $k=1$ every root is regular, by substitution. The inverse $a$ masks $1,2,4$ distinguish $H_3,J_+,J_-$ respectively. Within each family any bit of the forward $A$ mask fixes a single parameter by the moved-position formulas. This remains valid if more than one bit is set.
 
@@ -252,7 +256,7 @@ Immediate stopping and ambiguity are distinct properties.
 
 ## 4. Joint inference of the coupling and the state
 
-Allow $k$ to be unknown and fixed across resets. The joint universe consists of $p$ disjoint tagged charts, including $k=0$, with $p^3(p-2)$ candidates. Retaining that tag in transitions does not reveal it to the observer. A successful word renormalizes the state at the same $k$. A failed word supplies only a terminal reply.
+Allow $k$ to be unknown and fixed across resets. The joint universe consists of $p$ disjoint tagged charts, including $k=0$, with $p^3(p-2)$ candidates. Retaining that tag in transitions does not reveal it to the observer. A successful word renormalizes the state at the same $k$. A failed word supplies only a terminal reply. A joint class consists of all state and coupling pairs with the same replies to every finite query.
 
 ### Full refinement
 
@@ -275,7 +279,7 @@ The four complete refinements give the following results. The last three columns
 | 43 | 3,259,787 | 3,157,326 | 3,258,805 | 14 | 114 | 0 | 0 |
 | 61 | 13,391,879 | 13,011,487 | 13,389,053 | 23 | 168 | 0 | 0 |
 
-Rounds include the final equality check. Across 17,589,300 states, the minimum ratio of round-two to stable class counts is 96.886% to three decimal places. This measures convergence of class counts. It gives no two-word individual identification rate. Theorem 2 supplies $3(p-5)$ distinct ambiguous states with true $k=1$, exactly $A_1$ in each row. Thus these three classes account for all such ambiguity in the tested fields. No extrapolation to other primes is needed.
+Rounds include the final equality check. Across 17,589,300 states, the minimum ratio of round-two to stable class counts is 96.886% to three decimal places. This measures convergence of class counts. It gives no two-word individual identification rate. Theorem 2 gives the lower bound $A_1\ge3(p-5)$ for every prime $p\ge7$, since hiding the coupling preserves each fixed-law ambiguity. In the four computed rows equality holds. Whether these three classes exhaust the ambiguity at unit coupling for every prime remains open.
 
 ### Proposition 3 · A mixed-law class
 
@@ -314,7 +318,7 @@ For each candidate and each reset, execute the original absolute-coordinate step
 | $(1,z_A)$ | 160,301 | 1,656 | 17 | 1 | $(2,2)$ |
 | $(1,z_B)$ | 152,776 | 1,612 | 13 | 1 | $(1,2)$ |
 
-The surviving tuples are checked explicitly in the accompanying enumeration. The fourth query depends only on the observed first reply. The assertion makes no guarantee on any other target and gives no minimality result.
+The reproduction script `reproduce_paper2.py` checks the surviving tuples explicitly. The fourth query depends only on the observed first reply. The assertion makes no guarantee on any other target and gives no minimality result.
 
 ## Verification and scope
 

@@ -1,12 +1,26 @@
 # First-Collision Observability in a Finite-Field Three-Body System
 
-**Kota Akima · FICTOSYNTH · Paper II · v1.0.0 · December 2026**
+**Kota Akima · FICTOSYNTH · Paper II · v1.0.1 · December 2026**
 
 [Paper (PDF)](paper/S21_Paper2_Manuscript.pdf) · [Markdown](paper/S21_Paper2_Manuscript.md) · [TeX](paper/S21_Paper2_Manuscript.tex) · [Build and axiom audit](BUILD_AND_AXIOM_AUDIT.md) · [Citation](CITATION.cff)
 
-A reset restores the same labelled state and coupling. Each query returns the time and complete pair mask of the first collision, or a survival reply. At unit coupling one repeated inverse word separates each of two lines whose members have identical forward observations. Three other lines give at least $3(p-5)$ ambiguous points even with all bidirectional queries. The paper also classifies immediate collisions at all six signed openings.
+> **Editorial revision.** The Lean sources and reproduction data match v1.0.0. The archived audits and original approvals refer to v1.0.0.
+
+A reset returns the particles to the same hidden state with the same coupling. A query reports the first collision time and all colliding pairs, or survival through the entire query. At unit coupling, one repeated inverse word separates the members of a family that no forward query can distinguish. A second family has the same property with a different inverse word.
+
+Even with both directions available, at least $3(p-5)$ states remain ambiguous for every prime $p \ge 7$ at unit coupling. With the coupling also hidden, the census finds equality for states whose true coupling is one in the four fields tested.
 
 The [interactive specimen](https://fictosynth.com/echo/) illustrates the observation convention. The earlier viability-language model appears in [Paper I](https://doi.org/10.5281/zenodo.25074552).
+
+## Scope and evidence
+
+| Evidence | Scope |
+| --- | --- |
+| Lean proofs | The response model, the fixed-law families, the first-line word budget and immediate collision classification. |
+| Computation | The joint census reaches the lower bound at $p=17,31,43,61$. Proposition 4 isolates two specified targets at $p=61$. |
+| Arguments in the paper | Section 2 transfers the budget bound by reflection. Proposition 3 proves a mixed-law ambiguity bound algebraically. |
+| Limits | Exhaustion at every prime remains open. The four-reset certificate addresses only its two named targets. |
+| Axiom audit | 164 public theorems in the [v1.0.0 audit](BUILD_AND_AXIOM_AUDIT.md). The dependency union is `propext`, `Classical.choice` and `Quot.sound`. |
 
 ## Results and formal scope
 
@@ -79,7 +93,7 @@ The [verifier](reproduction/verify_e1.py) checks complete rows including round c
 
 ### 5. Typeset the manuscript
 
-The signed TeX source includes its bibliography and needs no external figures. Run pdfLaTeX twice in a temporary directory containing just that source.
+The TeX source includes its bibliography and needs no external figures. Run pdfLaTeX twice in a temporary directory containing just that source.
 
 ```sh
 mkdir -p build/paper

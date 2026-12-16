@@ -2,7 +2,7 @@ cff-version: "1.2.0"
 type: software
 message: "Please cite this version when using its proofs, code or verification data. The manuscript has a separate copyright notice."
 title: "First-Collision Observability in a Finite-Field Three-Body System"
-version: "1.0.0"
+version: "1.0.1"
 authors:
   - family-names: "Akima"
     given-names: "Kota"
